@@ -9,10 +9,14 @@ from rich.prompt import Prompt
 load_dotenv()
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
-console = Console()
-chat = genai.GenerativeModel("gemini-pro").start_chat(history=[])
 
 HISTORY_FILE = "ai_baddie_history.txt"
+MODEL_NAME = "models/gemini-2.5-pro" 
+
+console = Console()
+chat = genai.GenerativeModel(MODEL_NAME).start_chat(history=[])
+
+ # Use a supported model name
 
 def intro_banner():
     console.rule("[bold magenta]✨ AI Baddie Agent ✨")
